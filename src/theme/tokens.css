@@ -1,0 +1,45 @@
+/* "Noche Tapatía" design tokens. Dark by default — no light mode. */
+:root {
+  color-scheme: dark;
+
+  /* Core palette */
+  --noche: #121826;   /* deep night navy — page background */
+  --carbon: #1c1a19;  /* charcoal — panels */
+  --agave: #4f8a8b;   /* blue-green agave */
+  --cobalto: #2148a6; /* blown-glass cobalt */
+  --brasa: #ff6b2c;   /* ember orange — glows, CTAs */
+  --barro: #b5643a;   /* Tonalá terracotta */
+  --cal: #f3e9da;     /* limewash cream — primary text */
+  --limon: #c6d84a;   /* lime accent — very sparing */
+
+  /* Derived (all text pairs checked for WCAG AA on --noche and --carbon) */
+  --cal-muted: #cfc4b4;      /* 10.6:1 on --noche */
+  --agave-light: #8cc3c3;    /* 8.9:1 on --noche — for small agave text */
+  --barro-light: #e39a6e;    /* 7.4:1 on --noche — terracotta text */
+  --cobalto-light: #8fa9ec;  /* 7.6:1 on --noche */
+  --noche-2: #182033;
+  --noche-3: #0c111c;
+  --line: rgb(243 233 218 / 0.14);
+  --glass: rgb(24 32 51 / 0.62);
+  --glass-edge: rgb(143 169 236 / 0.35);
+
+  /* Ember button: --noche text on --brasa = 6.3:1 */
+  --btn-ember-bg: var(--brasa);
+  --btn-ember-fg: var(--noche);
+
+  /* Type */
+  --font-display: 'Bricolage Grotesque Variable', 'Arial Narrow', system-ui, sans-serif;
+  --font-serif: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --font-neon: 'Monoton', 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Space & shape */
+  --radius-sm: 10px;
+  --radius: 18px;
+  --radius-lg: 28px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --maxw: 1200px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
