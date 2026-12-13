@@ -120,7 +120,7 @@ export function Hero() {
           </div>
         </m.div>
       </div>
-      <NeonSign className="absolute bottom-[22%] right-[var(--gutter)] hidden rotate-[-4deg] lg:inline-flex" />
+      <NeonSign className="absolute right-[var(--gutter)] top-28 hidden rotate-[-4deg] xl:inline-flex" />
     </section>
   );
 }

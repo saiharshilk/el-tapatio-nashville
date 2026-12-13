@@ -113,7 +113,7 @@ function Cantarito({ animate }: { animate: boolean }) {
   });
 
   return (
-    <group ref={group} position={[2.6, -1.05, 1.2]} rotation={[0.08, 0, -0.05]}>
+    <group ref={group} position={[3.4, -1.15, -0.6]} rotation={[0.08, 0, -0.05]} scale={0.72}>
       <mesh>
         <latheGeometry args={[profile, 48]} />
         <meshPhysicalMaterial
@@ -156,7 +156,7 @@ function ClayCantarito() {
     return pts;
   }, []);
   return (
-    <group position={[3.55, -1.15, 0.6]} rotation={[0, 0.6, 0.04]}>
+    <group position={[4.5, -1.2, -1.4]} rotation={[0, 0.6, 0.04]} scale={0.8}>
       <mesh>
         <latheGeometry args={[profile, 32]} />
         <meshStandardMaterial color={COLORS.barro} roughness={0.85} />
@@ -253,7 +253,7 @@ function Stars({ count = 500 }: { count?: number }) {
       <bufferGeometry>
         <bufferAttribute attach="attributes-position" args={[positions, 3]} />
       </bufferGeometry>
-      <pointsMaterial color={COLORS.cal} size={0.08} sizeAttenuation transparent opacity={0.75} depthWrite={false} />
+      <pointsMaterial color={COLORS.cal} size={0.08} sizeAttenuation transparent opacity={0.75} depthWrite={false} fog={false} />
     </points>
   );
 }
@@ -316,13 +316,13 @@ export default function HeroScene({
       <Rig animate={animate} />
 
       {/* moon */}
-      <mesh position={[4.8, 4.4, -18]}>
+      <mesh position={[8.5, 5.4, -18]}>
         <sphereGeometry args={[1.1, 32, 32]} />
-        <meshBasicMaterial color="#fff4e2" toneMapped={false} />
+        <meshBasicMaterial color="#fff4e2" toneMapped={false} fog={false} />
       </mesh>
-      <mesh position={[4.8, 4.4, -18.5]}>
+      <mesh position={[8.5, 5.4, -18.5]}>
         <circleGeometry args={[2.6, 48]} />
-        <meshBasicMaterial color="#2148a6" transparent opacity={0.18} depthWrite={false} />
+        <meshBasicMaterial color="#2148a6" transparent opacity={0.22} depthWrite={false} fog={false} />
       </mesh>
       <Stars count={lowPower ? 250 : 500} />
 

@@ -27,7 +27,7 @@ export function HeroPoster() {
         </radialGradient>
       </defs>
       <rect width="1440" height="720" fill="url(#hp-sky)" />
-      <circle cx="1120" cy="170" r="150" fill="url(#hp-moon)" />
+      <circle cx="980" cy="150" r="150" fill="url(#hp-moon)" />
       <rect width="1440" height="720" fill="url(#hp-ember)" />
       {rows.map((r, ri) =>
         Array.from({ length: r.n }, (_, i) => {
