@@ -31,9 +31,9 @@ export function Nav() {
       }`}
     >
       <div className="wrap flex h-[72px] items-center gap-4">
-        <a href="#top" className="flex items-center gap-3 no-underline" aria-label={`${business.name} — inicio / home`}>
+        <a href="#top" className="flex items-center gap-3 no-underline">
           <Logo size={48} title="" />
-          <span className="display hidden text-2xl sm:block">{business.name}</span>
+          <span className="display sr-only text-2xl sm:not-sr-only">{business.name}</span>
         </a>
         <nav aria-label={t.nav.primary} className="ml-auto hidden lg:block">
           <ul className="flex items-center gap-7">
@@ -54,7 +54,7 @@ export function Nav() {
           type="button"
           onClick={toggle}
           className="ml-auto flex h-11 min-w-11 items-center justify-center rounded-full border border-[var(--line)] px-3 text-sm font-semibold tracking-wider text-cal hover:border-cal lg:ml-2"
-          aria-label={t.langToggleLabel}
+          aria-label={`EN / ES — ${t.langToggleLabel}`}
         >
           <span aria-hidden="true">
             <span className={lang === 'en' ? 'text-brasa' : 'text-muted'}>EN</span>

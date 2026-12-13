@@ -32,9 +32,8 @@ export function HeroPoster() {
       {rows.map((r, ri) =>
         Array.from({ length: r.n }, (_, i) => {
           const x = (i + (ri % 2) * 0.5) * (1440 / (r.n - 1));
-          return agaveLeaves({ cx: x, cy: r.y, count: 9, length: r.len, spread: 160, width: 0.09 }).map((d, j) => (
-            <path key={`${ri}-${i}-${j}`} d={d} fill={r.col} opacity={r.op} />
-          ));
+          const d = agaveLeaves({ cx: x, cy: r.y, count: 9, length: r.len, spread: 160, width: 0.09 }).join(' ');
+          return <path key={`${ri}-${i}`} d={d} fill={r.col} opacity={r.op} />;
         }),
       )}
       <rect y="640" width="1440" height="80" fill="#0f0c0b" />

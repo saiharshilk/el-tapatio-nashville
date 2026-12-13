@@ -17,8 +17,11 @@ function hasWebGL() {
   }
 }
 
-/** Loads the 3D scene only after the page is interactive (first input or a short idle delay). */
-function useDeferred3D() {
+/**
+ * Loads the 3D scene only after the page is interactive. Desktop: first input or a short
+ * idle delay. Phones / low-power devices: first touch or scroll only, to save battery and data.
+ */
+function useDeferred3D(interactionOnly: boolean) {
   const [go, setGo] = useState(false);
   useEffect(() => {
     if (!hasWebGL()) return;
@@ -31,25 +34,25 @@ function useDeferred3D() {
     };
     const evts = ['pointermove', 'pointerdown', 'scroll', 'keydown', 'touchstart'] as const;
     evts.forEach((e) => window.addEventListener(e, start, { passive: true, once: true }));
-    const timer = window.setTimeout(start, 3500);
+    const timer = interactionOnly ? 0 : window.setTimeout(start, 3500);
     function cleanup() {
       evts.forEach((e) => window.removeEventListener(e, start));
       window.clearTimeout(timer);
     }
     return cleanup;
-  }, []);
+  }, [interactionOnly]);
   return go;
 }
 
 export function Hero() {
   const { t, lang } = useLang();
-  const load3D = useDeferred3D();
   const [ready, setReady] = useState(false);
   const [inView, setInView] = useState(true);
   const ref = useRef<HTMLElement>(null);
   const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const lowPower =
     typeof window !== 'undefined' && (window.innerWidth < 768 || (navigator.hardwareConcurrency ?? 8) <= 4);
+  const load3D = useDeferred3D(lowPower);
 
   useEffect(() => {
     const el = ref.current;
@@ -85,8 +88,8 @@ export function Hero() {
 
       <div className="wrap">
         <m.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ y: 18 }}
+          animate={{ y: 0 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           className="max-w-3xl"
         >

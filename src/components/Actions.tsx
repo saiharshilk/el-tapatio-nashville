@@ -44,11 +44,11 @@ export function RatingBadge({ className = '' }: { className?: string }) {
       href={business.links.googleMaps}
       target="_blank"
       rel="noopener"
-      aria-label={t.ratingAria(r.value, r.count, asOf)}
       className={`inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-[rgb(12_17_28/0.7)] px-4 py-2 text-sm text-cal no-underline backdrop-blur hover:border-cal ${className}`}
     >
       <StarIcon className="text-brasa" />
       <span>{t.rating(r.value, r.count, asOf)}</span>
+      <span className="sr-only"> {t.newTab}</span>
     </a>
   );
 }
