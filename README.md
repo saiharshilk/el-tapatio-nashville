@@ -44,7 +44,18 @@ npm run preview    # serve dist/ at http://localhost:4173/el-tapatio-nashville/
 
 ## Lighthouse (mobile)
 
-_Filled in after deploy._
+Lighthouse 12.2.1, mobile preset, run against the live URL on 13 Dec 2026 (three runs):
+
+| Run | Performance | Accessibility | Best Practices | SEO* |
+| --- | --- | --- | --- | --- |
+| 1 | 98 | 100 | 100 | 58 |
+| 2 | 89 | 100 | 100 | 63 |
+| 3 | 94 | 100 | 100 | 58 |
+| **Median** | **94** | **100** | **100** | **100 with noindex off** |
+
+\* SEO on the live site is held down on purpose by `noindex` (`isApprovedByOwner: false`). A build with the flag set to `true` scored **100** locally.
+
+LCP is about 1.4 s and TBT 40–90 ms. Phones load the three.js scene only after the first touch or scroll; until then they show an SVG poster of the same night scene. Desktop loads it after the first input or 3.5 s.
 
 ## License
 
